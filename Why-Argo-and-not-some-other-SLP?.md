@@ -21,6 +21,7 @@ _You can click on the links to dive into the detail_
 * **Expandable** - Just because Argo is awesome out-of-the-box, your version of discovery awesomeness should be able to be plugged in right away.
 * and ... **Security** - It's hard to understate this one - Argo was built for Cyber-war.
 
+Further, the Argo protocol should be relatively easily implemented if you feel like you need to cook up a custom implementation of Argo components.  People have, in fact, done this.  The average time it takes to get a custom implementation of the Argo protocol, pretty much from scratch, is a long weekend for a programmer with average skills.
 
 There are a number of "standard" Service Location Protocols.  These include:
 
@@ -31,10 +32,22 @@ There are a number of "standard" Service Location Protocols.  These include:
 
 There are actually many, many more "discovery" protocols.  Some are more complex, some use a registry and some are more application-specific rather than general purpose.  
 
+The most important thing about Argo's architecture is the fact that it uses a multicast request - unicast response protocol paradigm.  This is critical for the goals of Argo and partially what makes it possible to operate over wide-area networks.  Central registries utilize a unicast request - unicast response paradigm.  Of the other SLPs listed above, mDNS, SSLP and AllJoyn (and others) utilize the multicast request - multicast response paradigm.  WS-Discovery utilizes the multicast request - unicast response protocol paradigm similarly to Argo.
+
 ## Responders
 
-These, like Argo, are all multicast based protocols.  All of these protocols have a "responder" in their architecture.  Argo is no exception.  The Responder is the program that listens for the actual multicast packet and then do something with it.  For example SSDP on Windows has a process called "SSDPSRV" and all iOS and MacOS devices have a process called "discoveryd" (before Yosemite it used to be called mDNSResponder - kind of a obvious).
+These, like Argo, are all multicast based protocols.  All of these protocols have a "responder" in their architecture.  Argo is no exception.  The Responder is the program that listens for the actual multicast packet and then do something with it.  For example SSDP on Windows has a process called "SSDPSRV" and all iOS and MacOS devices have a process called "discoveryd" (before Yosemite it used to be called mDNSResponder - kind of a obvious).  WS-Discovery introduces the concept of a Discovery Proxy (DP) or Agent which operates as a Responder (but the DP has more baggage than just responding to multicast packets).
 
 Each Responder is a "registry" of sorts.  This is a good thing, actually.  What this means is that a service discovery ecosystem is an extremely distributed "registry", where each host has it's little registry that keeps track of it's local services.  However, with mDNS (Bonjour, Android NSD, AirPrint, etc.), SSPD, AllJoyn, etc., your application has to write some code to "register" it's discovery record to the local registry.
 
-The Argo Responder has a plug-in design that allows implementers to de
+Once a responder gets a multicast request - which is a discovery query message - it needs to do something with it.  In the case of mDNS, the query message is a just a DNS query.  The other protocols have their own format.  All of the other service discovery protocols _not_ listed, almost without exception, have specific application requirements built into the protocol which dramatically reduces its general purpose applicability.  However, each of the existing protocol responders have very specific and limited actions it can take.
+
+For example, the mDNS protocol responders are a DNS service, much like BIND, and keep tables of DNS records.  mDNS simply hijacked the DNS protocol for the purpose of service discovery, which works well for local services, but dies not operate in a long-distance mode.  Further, the WS-Discovery protocols, do not easily allow implementers/adopters to do anything other then what the protocol provides.  Making changes would, in fact, make you divergent from the protocol.
+
+The Argo "out-of-the-box" Responder has a plug-in design that allows implementers to decide the best way to integrate into their environment.  There is much more on how Argo Responder plugins can be build here.
+
+## Listeners
+
+Argo departs dramatically from other protocols with regards to how it looks at discovery responses.  Argo realized that the topological location of discovery response listeners needs to be very flexible to accommodate the varied application architecture, deployment and security concerns that will arise in mission-critical applications that can benefit from decentralized service discovery.
+
+mDNS and Android NSD combines the responder and the listener.  Meaning, the mDNS responders also act as listeners to the discovery responses.  This architectural/design decision is reasonable because of the multicast request - multicast response paradigm.  A responder, when it found that it could provide and answer to the multicast request, would then fire the discovery response right back over the same multicast channel for requests.
