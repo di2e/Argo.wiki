@@ -5,3 +5,6 @@ The Browser is a simple web application (actually 2 web apps) that will list out
 The code for the browser is available on [Github](https://github.com/di2e/Argo/tree/master/BrowserWeb) 
 
 You can install and use as many Browser applications as you like.
+
+[[ https://cloud.githubusercontent.com/assets/1844785/6732172/4c97a2b8-ce20-11e4-8e92-a4a1ebc9455f.jpeg | height = 400px ]]
+
