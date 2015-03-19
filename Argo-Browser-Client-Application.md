@@ -6,5 +6,35 @@ The code for the browser is available on [Github](https://github.com/di2e/Argo/t
 
 You can install and use as many Browser applications as you like.
 
-[[ https://cloud.githubusercontent.com/assets/1844785/6732172/4c97a2b8-ce20-11e4-8e92-a4a1ebc9455f.jpeg | height = 400px ]]
+The current sample Argo Browser client looks like this:
 
+[[ https://cloud.githubusercontent.com/assets/1844785/6732296/384063d0-ce21-11e4-91c4-4e91ea6f1394.png | height = 400px ]]
+
+The usage of the Browser is pretty simply.  When the Browser launches in a web page, it will display the services that it has in its local cache (more on that in a minute).
+To search the network for services and update the list, press the "Launch Probe" button.  If the probe was send successfully, then you'll get an annoying alert dialog telling you.
+To refresh the list of services in the UI, press the "Refresh List" button.  This will retieve all of the service records currently in the Browser's cache.
+If you would like to clear the cache, press the "Clear Cache."  If you then press "Refresh List," you'll get a blank list.  If you then launch a probe, wait a second or two, then press "Refresh List" and you should see all the services available on the network.
+Again, this is not supposed to be a "good" application.  Heaven knows it's not.  I grimace every time I look at it now.  However, it is a canonical and simple example of how to build an Argo service discovery client.
+
+Basic Client Architecture
+
+[[ https://cloud.githubusercontent.com/assets/1844785/6732170/4a79a72e-ce20-11e4-84f6-27b25fcacdd9.png | height = 400px ]]
+
+This is the basic architecture of the Browser Application (which is the basic architecture of all Argo apps). The Browser and the AsyncListener really need to paired together to make a fully functioning client.
+The AsyncListener.war and the BrowserWeb.war need to be deployed into some JAX-RS capable container (e.g. WildFly, JBoss, WebLogic, etc).
+ The Browser client app send out a Probe. The probe contains a list of the service contract IDs the client is interested in and the URL of the "respondTo" address (e.g. the URL of the Asynch Listeners probe response REST API). For more detail on how the Argo protocol works, please see the Argo Protocol and Rationale page. However, the Browser client app actually puts out a probe with no service contract IDs - which means, by protocol, that the network should respond with all services. Kind of a "select all."
+
+The Browser client application requires some type of asynchronous listener for replies from probes. A client can create whatever type of listener it likes, however, the Browser client app uses a listener that is capable of receiving replies from Responders that have decided that they should respond to the probe. Probes are "fire and forget" types of requests. There is no synchronous reply from a discovery probe.
+The AsynchListener supplied with the Browser client application also has a simple cache built into it. When probe responses come in from a Responser, the AsynchListener puts it into it's cache. That's it. It could do more, like ping the Browser app that a new service record showed up. But let's not get crazy.
+
+## Argo Browser Installation
+
+Installing the Argo Browser is really simple.  The prerequisite for this installation is to have a JAX-RS compliant container installed and working.  Argo has been tested with JBoss 7.1 and Wildfly 8.2.  I recommend Wildfly mostly because it has a better name than JBoss - and it's newer.
+
+* First download the Browser.zip file and unzip it.
+* Then deploy the AsynchListener.war.  No special configuration is necessary.
+* Then deploy the BrowserWeb.war.  No special configuration is necessary.
+* To launch the browser go to the following URL: http://\<ipaddress\>:\<host\>/BrowserWeb/index.html
+
+That is.  Launch a couple probes.  See what's in the cache.  It'll be fun.
+If you don't find any services, then there probably aren't any Responders running in your network.  To test the Browser, install a Responder locally and configure a couple of test service records.
