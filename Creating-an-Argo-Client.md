@@ -59,4 +59,46 @@ The next step is to get and answer and do something with that answer.
 
 ### Asynchronous Listener
 
-An Asynchronous Listener, in a nutshell, is just a RESTful endpoint that Argo responses will be send to.  Argo probes can wander the wide-area network and you just don't know when a response from a probe might show up.  The 
+An Asynchronous Listener, in a nutshell, is just a RESTful endpoint that Argo responses will be send to.  Argo probes can wander the wide-area network and you just don't know when a response from a probe might show up.  The architectural idea is that the Asynchronous Listener will collect responses and can then notify the application with responses come in or the application an poll a local Asynchronous Listener to see what its got.  
+
+The design of an Asynchronous Listener is really up to you and the needs of your application.  So there is no normative Asynchronous Listener that comes with Argo.  There is a sample Asynchronous Listener that comes with the sample Browser client, but I would only use that as a starting point.
+
+An Asynchronous Listener will likely need to do a couple of things.  Firstly, it will likely need to cache responses.  The other thing it likely needs to do is figure out if it will be active or passive when it receives probe responses.  Active Asynchronous Listeners will immediate fire off a message to somewhere telling the application that it received probe responses.  The application should then use that response information to configure itself with the service configuration payload information.  Passive Asynchronous Listeners will provide and API and a cache so that your application can periodically poll the cache to see if probe responses have come in.
+
+The sample Asynchronous Listener is a caching, passive listener that operates as a companion REST web app to the Browser client.  You can use that as a starting place.
+
+#### REST API Asynchronous Listener Requirements
+
+There are only two specific REST API requirements for the Asynchronous Listener.  The first is the definition of a `POST` service that consumes `application/json`.  Here is an example using JAX-RS annotations:
+
+```java
+	@POST
+	@Path("/probeResponse")
+	@Consumes("application/json")
+	public String handleJSONProbeResponse(String probeResponseJSON) throws SAXException, IOException {
+		System.out.println("handling JSON probe response: "+probeResponseJSON);
+		
+		ArrayList<ServiceInfoBean> serviceList = parseProbeResponseJSON(probeResponseJSON);
+		
+		cache.cacheAll(serviceList);
+		
+		return "Asynch Listener Cached "+serviceList.size()+" services from probe response\n";
+	}
+```
+
+The second is the definition of a `POST` service that consumes `application/json`.  Here is an example using JAX-RS annotations:
+
+```java
+	@POST
+	@Path("/probeResponse")
+	@Consumes("application/xml")
+	public String handleXMLProbeResponse(String probeResponseXML) throws SAXException, IOException {
+		System.out.println("handling XML probe response: "+probeResponseXML);
+		
+		ArrayList<ServiceInfoBean> serviceList = parseProbeResponseXML(probeResponseXML);
+		
+		cache.cacheAll(serviceList);
+		
+		return "Asynch Listener Cached "+serviceList.size()+" services from probe response\n";
+	}
+```
