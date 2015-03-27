@@ -6,9 +6,12 @@ Argo is extremely easy to use.  To have your services participate in the discove
 
 ## What does Argo do?
 
+To see what Argo does and why it does it, please read the [Argo Primary Use-cases](https://github.com/di2e/Argo/wiki/Argo-Primary-Use-cases).
+
 ## Why Argo?
 
+There are many service location/discovery protocols to choose from.  If you are wondering "Why Argo?", then you should read [Why Argo and not some other SLP?](https://github.com/di2e/Argo/wiki/Why-Argo-and-not-some-other-SLP%3F)
 
+## Argo Architecture and Protocol
 
-
-
+The Argo architecture and Protocol is pretty simple and flexible.  To take a look the details, you should read [Argo Architecture and Protocol](https://github.com/di2e/Argo/wiki/Architecture-and-Protocol)
