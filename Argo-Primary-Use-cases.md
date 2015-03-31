@@ -1,4 +1,4 @@
-There are a number of basic use-cases or requirements that Argo was developed to satisfy.  All of these use-cases real with the realization of Service-Oriented Architecture in a practical sense.  Further, Argo was considered as a primary component in cyber-security as well as a major player in military and intelligence networks that can - and will - be attacked in any future Cyber-war conflict.
+There are a number of basic use-cases or requirements that Argo was developed to satisfy.  All of these use-cases deal with the realization of Service-Oriented Architecture in a practical sense.  Further, Argo is considered a primary component in cyber-security as well as a major player in military and intelligence networks that can - and will - be attacked in any future Cyber-war conflict.
 
 ## Distribute Remote Client Configuration Information
 
