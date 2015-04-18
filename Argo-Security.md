@@ -78,9 +78,9 @@ No.  This encryption can be targeted.  If you have super-sensitive payloads, you
 
 
 
-##Ancillary protection mechanisms.
+##Ancillary protection mechanisms
 
-### No Central (or even Federated) Registry
+### No Central (or even federated) Registry
 
 Why does this help security?  Argo does not present a single point of failure.  The only thing that needs to be working for Argo to work a minimally functional network.  Of course, if you don't have that, then Argo is probably not going to help you either way.  Argo is built to comply with the "2 Node" scenario, where the discovery function is available if if there is only 2 computers are left in the network.
 
