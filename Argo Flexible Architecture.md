@@ -69,14 +69,14 @@ _Can you have Argo Responders mixed in at multiple levels in  multiple contexts?
 
 Yup.  No problem.  The idea here is that there is no hierarchical structure or other artificially applied rules to where your responders go or how they relate to one another.
 
-You could have a "Data Center" responder that is responsible for only a "Data Center" specific set of services mixed in with a bunch of "Application" specific responders responsible for thier applications services that should be advertised to the network.
+You could have a "Data Center" responder that is responsible for only a "Data Center" specific set of services mixed in with a bunch of "Application" specific responders responsible for thier applications services that should be advertised to the network.  Further, this could be mixed in with Responders on hosts as well as Responders that front other registries like UDDI.  The sky is the limit, really.
 
 If you have redundancy, then don't worry.  Sure, there will be a little more network overhead - if that's a problem, you can take care of that.  However, each Argo service instance has a unique identifier that will help you deconflict multiple responses for a particular service instance.  
 
 
 ## Scaling up the Response Listener
 
-Some applications that need to discovery services using Argo might end up getting a large number of responses - like thousands - all coming in very quickly.  
+Some applications that need to discover services using Argo might end up getting a large number of responses - like thousands - all coming in very quickly.  
 
 Usually, your average application will only get back a couple of services - maybe even a couple hundred.  The performance characteristics of such a Response Listener are usually quite modest.
 
