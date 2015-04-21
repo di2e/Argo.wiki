@@ -1,4 +1,4 @@
-# Creating uses of Argo Plug-ins
+# Creative uses of Argo Plug-ins
 
 ## Using with other Service Discovery services
 
