@@ -23,3 +23,17 @@ The Argo architecture and Protocol is pretty simple and flexible.  To take a loo
 ## Creating an Argo Client Application
 
 The real power of service discovery happens with you have it built into your application/system.  Doing this with Argo is pretty easy.  Directions on how to do this are included in [Creating an Argo Client](https://github.com/di2e/Argo/wiki/Creating-an-Argo-Client) page.
+
+<iframe id="forum_embed"
+  src="javascript:void(0)"
+  scrolling="no"
+  frameborder="0"
+  width="900"
+  height="700">
+</iframe>
+<script type="text/javascript">
+  document.getElementById('forum_embed').src =
+     'https://groups.google.com/forum/embed/?place=forum/argo-rtsd-dev'
+     + '&showsearch=true&showpopout=true&showtabs=false'
+     + '&parenturl=' + encodeURIComponent(window.location.href);
+</script>
