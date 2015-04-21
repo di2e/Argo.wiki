@@ -14,6 +14,8 @@ The important thing to note here is that this is done in the context of software
 
 The mechanics of Runtime Service Discovery runs the gamut from sophisticated and automatic service probes across the network, to querying some "central repository" to calling up the system administrator and asking "hey, what's the IP address again?"
 
+### Machine Oriented
+
 All these mechanisms accomplish the same thing; the get the IP address (or other runtime connection/configuration information) and plug that information into some running software.
 
 ## What is "Design-time Service Discovery"
@@ -26,4 +28,6 @@ However, mostly it's the process that developers go through to find technical sp
 
 Google gets used a lot in this process.  Plus developers will peruse various well-known sources of components such as Apache.org, SourceForge, Github, Bitbucket, etc. - the list is long.
 
-All of this only ever happens when software is being written.  You'll never to "Design-time" anything when the software goes into "production" and is used in anger by real users.
+### Human Oriented
+
+All of this only ever happens when software is being written.  It will also only ever be done by humans - automating software development to this degree doesn't exist yet.  You'll never to "Design-time" anything when the software goes into "production" and is used in anger by real users.
