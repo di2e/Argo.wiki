@@ -16,6 +16,13 @@ Argo is actually not hard to setup.  If you want to get Argo up and running quic
 
 There are many service location/discovery protocols to choose from.  If you are wondering "Why Argo?", then you should read [Why Argo and not some other SLP?](https://github.com/di2e/Argo/wiki/Why-Argo-and-not-some-other-SLP%3F)
 
+## Participate in the Argo Community
+
+###Argo Google Group
+
+Interesting in participating or just listening in?  Visit the Argo Google Group by clicking [here](https://groups.google.com/forum/#!forum/argo-rtsd-dev)
+
+
 ## Argo Architecture and Protocol
 
 The Argo architecture and Protocol is pretty simple and flexible.  To take a look the details, you should read [Argo Architecture and Protocol](https://github.com/di2e/Argo/wiki/Architecture-and-Protocol)
@@ -24,16 +31,4 @@ The Argo architecture and Protocol is pretty simple and flexible.  To take a loo
 
 The real power of service discovery happens with you have it built into your application/system.  Doing this with Argo is pretty easy.  Directions on how to do this are included in [Creating an Argo Client](https://github.com/di2e/Argo/wiki/Creating-an-Argo-Client) page.
 
-<iframe id="forum_embed"
-  src="javascript:void(0)"
-  scrolling="no"
-  frameborder="0"
-  width="900"
-  height="700">
-</iframe>
-<script type="text/javascript">
-  document.getElementById('forum_embed').src =
-     'https://groups.google.com/forum/embed/?place=forum/argo-rtsd-dev'
-     + '&showsearch=true&showpopout=true&showtabs=false'
-     + '&parenturl=' + encodeURIComponent(window.location.href);
-</script>
+
