@@ -11,7 +11,7 @@ An Argo service response is a very simple and general-purpose mechanism to commu
         probeID=”the probeID that instigated this response”>
  
         <service
-            id="the unique ID of the service instance”
+            id="the unique ID of the service instance"
             contractID="the contract ID that will match the probe">
                 <ipAddress>Some IP Address</ipAddress>
                 <port>some port</port>
@@ -38,15 +38,15 @@ An Argo service response is a very simple and general-purpose mechanism to commu
     "responses": [
         {
             "id": "the unique ID of the service instance",
-            "serviceContractID": "the contract ID that will match the probe"
+            "serviceContractID": "the contract ID that will match the probe",
             "ipAddress": "Some IP Address",
             "port": "Some port",
             "url": "some URL to a REST/SOAP or other access location",
             "data": "This is some CDATA text",
-            "ttl": expected valid lifetime of this response,
+            "ttl": "expected valid lifetime of this response in minutes",
             "contractDescription": "human readable desc of the contract",
             "serviceName": "The human readable short name of the service",
-            “description": "The human readable description of the service instance",
+            "description": "The human readable description of the service instance",
             "consumability": "HUMAN_CONSUMABLE or MACHINE_CONSUMABLE "
         },
          
