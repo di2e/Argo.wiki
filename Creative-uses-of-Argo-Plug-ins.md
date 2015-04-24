@@ -19,3 +19,4 @@
 
 ## Integrate Health Checking
 
+There are some use-cases where you do not want to advertise a service that is down or otherwise compromised.  Therefore, when a service discovery probe comes into a Responder, the Responder should check to see if the service is up before responding with the service.
