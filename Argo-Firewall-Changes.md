@@ -10,7 +10,7 @@ These changes are not hard and usually won't freak out your network admin people
 For CENTOS 7, the following are the commands that you should execute:
 
 ```
-firewall-cmd --permanent --zone=public --add-port=4003/tcp
+firewall-cmd --permanent --zone=public --add-port=4003/udp
 firewall-cmd --permanent --direct --add-rule ipv4 filter INPUT 0 -p igmp -j ACCEPT
 ```
 
