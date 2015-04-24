@@ -18,10 +18,8 @@ There are many service location/discovery protocols to choose from.  If you are 
 
 ## Participate in the Argo Community
 
-###Argo Google Group
-
+***Argo Google Group***: 
 Interesting in participating or just listening in?  Visit the Argo Google Group by clicking [here](https://groups.google.com/forum/#!forum/argo-rtsd-dev)
-
 
 ## Argo Architecture and Protocol
 
