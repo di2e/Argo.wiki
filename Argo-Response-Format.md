@@ -2,7 +2,26 @@
 
 An Argo service response is a very simple and general-purpose mechanism to communicate remote service configuration information to service clients.  It’s expected that a client will use that configuration information to automatically configure itself with the appropriate parameters without the use or support of a system administrator or other tertiary support staff.
 
+***Service Connection Metadata Block***
+
+The following items in the `connection metadata block` are the operative data elements for a service record.
+
+```xml
+<service id="the unique ID of the service instance">
+    <ipAddress>Some IP Address</ipAddress>
+    <port>some port</port>
+    <url>some URL to a REST/SOAP or other access location</url>
+    <data><![CDATA[This is some CDATA text]]></data>
+</service>
+```
+
+The Argo protocol does not care which element holds data.  You do not need to put any information in the `ipAddress` or `port` elements if the service contract doesn't support it.  Further, if all you need is some really esoteric information that is interpreted and perhaps further resolved by the client, the only element used might be the data block.
+
+Examples of `connection metadata block` can be found here.
+
 ***Argo XML Response Format***
+
+Each response encapsulates one or more `service record`.  A service record encapsulates whatever service configuration information is called for by the services contract for a client to connect to a remote service.  This configuration information is known as the `connection metadata block` in the service record.  The rest of the data in the service record is nice to have for humans to look at (and was really put in to support service browsers), but is really not all that necessary. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
