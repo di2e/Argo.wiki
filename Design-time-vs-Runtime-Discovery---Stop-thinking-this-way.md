@@ -20,7 +20,7 @@ All these mechanisms accomplish the same thing; the get the IP address (or other
 
 ## What is "Design-time Service Discovery"
 
-This is what developers do when they are looking for "services or assets" to include or connect to while developing an application.
+This is what developers do when they are looking for "services or assets" to include or connect to while developing an application.  "Design-time Service Discovery" is far better described as "Locating and consuming Technical Profiles and service interface specifications during system development."
 
 It's also a sub-set of what can be described as "Enterprise IT Asset Management."
 
