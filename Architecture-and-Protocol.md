@@ -40,7 +40,7 @@ A probe can list multiple serviceContractID elements if they want to probe for s
 </probe>
 ```
 
-Clients are supported by a jar file for Probe generation.  Probe generation should be is very simple for the client.  A probe specifies which service types it's interested in by listing the individual service contract IDs in the probe.  A probe with no contract ID connotes a “select all” - which return ALL services in the reachable network.  So be careful with that one.  But it could be useful for “Service Situational Awareness/monitoring” and other such cool Run-time Service Discovery use-cases we haven’t thought of yet.
+Clients are supported by a jar file for Probe generation.  Probe generation should be very simple for the client.  A probe specifies which service types it's interested in by listing the individual service contract IDs in the probe.  A probe with no contract ID connotes a “select all” - which return ALL services in the reachable network.  So be careful with that one.  But it could be useful for “Service Situational Awareness/monitoring” and other such cool Run-time Service Discovery use-cases we haven’t thought of yet.
 
 Response payloads are in XML or JSON are are described in detail here.  However, here is a XML example of a response payload.
 
