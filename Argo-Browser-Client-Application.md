@@ -36,5 +36,9 @@ Installing the Argo Browser is really simple.  The prerequisite for this install
 * Then deploy the BrowserWeb.war.  No special configuration is necessary.
 * To launch the browser go to the following URL: http://\<ipaddress\>:\<host\>/BrowserWeb/index.html
 
+### Additional optional configuration
+
+You can further customize the behavior of the Browser by providing a configuration file called `$ARGO_HOME/config/argoClient.prop`.  The Browser looks for this file first and if it can't find it will use default values.
+
 That is.  Launch a couple probes.  See what's in the cache.  It'll be fun.
 If you don't find any services, then there probably aren't any Responders running in your network.  To test the Browser, install a Responder locally and configure a couple of test service records.
