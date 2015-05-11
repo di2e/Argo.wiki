@@ -1,3 +1,5 @@
+***Click here for documentation [Table of Contents](https://github.com/di2e/Argo/wiki/Table-of-Contents)***
+
 ## **What is Runtime Service Discovery?**
 
 The Argo Runtime Service Discovery is a simple and robust protocol for the discovery and location of services on a wide-area network without the use of a central or federated registry.  The primary use-case is to communicate configuration information – such as IP Address and Port – to service consumers.  This service discovery protocol has been released as an open source project called Argo.  The technology and architecture behind Argo is not novel and has been in common use for decades (such as Bonjour and WS-Discovery).
