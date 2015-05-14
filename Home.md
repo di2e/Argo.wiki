@@ -1,5 +1,7 @@
 #### **NOTE:** The v0.3.0 release is due out soon (around June 1, 2015).  This includes a number of wireline protocol changes that will be incompatible with the current v0.2.3 release.  You can use it now, but to upgrade your clients and Responders will all have to upgrade together.  For more information, please see the [Roadmap](https://github.com/di2e/Argo/wiki/Argo-Roadmap).
 
+
+# [[https://cloud.githubusercontent.com/assets/1844785/7639475/3ffe5f0a-fa4a-11e4-909e-6014cc81ffd3.png | height= 150px ]] Argo  
 ## **What is Runtime Service Discovery?**
 
 The Argo Runtime Service Discovery is a simple and robust protocol for the discovery and location of services on a wide-area network without the use of a central or federated registry.  The primary use-case is to communicate configuration information – such as IP Address and Port – to service consumers.  This service discovery protocol has been released as an open source project called Argo.  The technology and architecture behind Argo is not novel and has been in common use for decades (such as Bonjour and WS-Discovery).
