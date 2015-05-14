@@ -31,10 +31,31 @@ The AsynchListener supplied with the Browser client application also has a simpl
 
 Installing the Argo Browser is really simple.  The prerequisite for this installation is to have a JAX-RS compliant container installed and working.  Argo has been tested with JBoss 7.1 and Wildfly 8.2.  I recommend Wildfly mostly because it has a better name than JBoss - and it's newer.
 
-* First download the Browser.zip file and unzip it.
+* First download the BrowserWeb.war and AsynchListener.war from the Argo Github site.
 * Then deploy the AsynchListener.war.  No special configuration is necessary.
-* Then deploy the BrowserWeb.war.  No special configuration is necessary.
+* Then deploy the BrowserWeb.war.  You need to create an `argoClient.prop` file in `$ARGO_HOME/config`.  This config file controls how many probes to send and what the respondTo IP addresses are for the probes.  This is important for complex network environments.  You likely don't need to change this default and you will know when you will have to. The config file looks like this:
+
+```
+#multicastPort=4003
+#multicastGroupAddr=230.0.0.1
+#listenerProbeResponseURLPath=/AsynchListener/api/responseHandler/probeResponse
+#listenerResponsesURLPath=/AsynchListener/api/responseHandler/responses
+#listenerClearCacheURLPath=/AsynchListener/api/responseHandler/clearCache
+
+#No value for listenerIPAddress means that the ProbeGenerator should use the localhost address
+networkInterfaceName=en0
+listenerIPAddress=
+listenerPort=8080
+respondToIPAddress.1=
+respondToPort.1=8080
+respondToIPAddress.2=192.168.1.100
+respondToPort.2=8080
+```
+If the `networkInterfaceName` is set then all blank IP address properties will default to the IP address associated with that Network Interface name.  If there is no Network Interface with that name, then all blank IP address properties will default to the network interface and IP address associated with `localhost`
+
 * To launch the browser go to the following URL: http://\<ipaddress\>:\<host\>/BrowserWeb/index.html
+
+That is.  Launch a couple probes.  See what's in the cache.  It'll be fun.
 
 ### Additional optional configuration
 
