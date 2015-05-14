@@ -1,4 +1,4 @@
-# VPN Multicast Gateway
+# Multicast Gateway
 
 ## Why
 
