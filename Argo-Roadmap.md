@@ -9,6 +9,7 @@
 * Include a number of extra Responder plug-ins
  * Include CA Layer7 API management plug-in
  * Include SSDP Responder plug-in
+ * Include a sample/basic plug-in that checks and reports the health of the services associated with the service records.
 * Include more sophisticate network service browser for DevOps and NetOps support
 * Re-architect to allow "protocol handlers" which will be per version.  This will allow multiple versions of the protocol to be wandering the network and still handled by Responders who have that protocol version "plug-in" installed in their responder/client.
 
