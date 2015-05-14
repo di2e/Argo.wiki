@@ -1,5 +1,7 @@
 Argo is not that difficult to get installed an running in its simplest configuration.
 
+***NOTE:  We're working to get a yum and gem installer for v1.0.x
+
 This page provides the steps to get an Argo Responder up and running in 5 minutes.  In order to see what this freshly installed Responder is advertising (and to make sure it's actually working), you'll need to use an Argo client (like the out-of-the-box [Argo Browser](https://github.com/di2e/Argo/wiki/Argo-Browser-Client-Application#argo-browser-installation)).  However, this is where to get started.
 
 In a nutshell, the steps are:
