@@ -12,16 +12,16 @@ When creating and sending an Argo Probe, you can set the TTL.  This effectively 
 
 ```java
 
-	ProbeGenerator gen = new ProbeGenerator("230.0.0.1", 4003);
-	Probe probe = new Probe(Probe.JSON);
-	
-	probe.addRespondToURL("internal", "http://1.1.1.1:8080/AsynchListener/api/responseHandler/probeResponse");		
-	probe.addServiceContractID("uuid:03d55093-a954-4667-b682-8116c417925d");
+ProbeGenerator gen = new ProbeGenerator("230.0.0.1", 4003);
+Probe probe = new Probe(Probe.JSON);
 
-	// This sets the hop limit to only 3.  This should keep it close (in network distance)
-	probe.setHopLimit(3);  
+probe.addRespondToURL("internal", "http://1.1.1.1:8080/AsynchListener/api/responseHandler/probeResponse");		
+probe.addServiceContractID("uuid:03d55093-a954-4667-b682-8116c417925d");
 
-	gen.sendProbe(probe);
+// This sets the hop limit to only 3.  This should keep it close (in network distance)
+probe.setHopLimit(3);  
+
+gen.sendProbe(probe);
 ```
 In the above example, a probe is created to find all the services of type `uuid:03d55093-a954-4667-b682-8116c417925d` that are within 3 network hops from the host that sends this probe.  From a geographic distance sense, this could be a big distance, but from a network sense, it's likely within your organization's administrative control.
 
