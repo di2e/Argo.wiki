@@ -7,7 +7,6 @@
 * Handle 2-way SSL for probe responses to client
 * Allow for gzip compression for wireline payloads
 * Include a number of extra Responder plug-ins
- * Include generic UDDI Responder plug-in
  * Include CA Layer7 API management plug-in
  * Include SSDP Responder plug-in
 * Include more sophisticate network service browser for DevOps and NetOps support
@@ -21,6 +20,8 @@
 * The probe has an attribute to allow the client to provide and identifier
 * Encode the XML wireline protocol in an XSD (greater resiliency).
 * Encode the Responder ConfigFile plug-in XML configuration file in an XSD  (greater resiliency).
+* Include generic UDDI Responder plug-in
+
 
 ## 0.2.x 
 
