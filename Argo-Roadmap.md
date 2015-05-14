@@ -24,7 +24,7 @@
 * Include generic UDDI Responder plug-in
 
 
-## 0.2.x 
+## 0.2.x - [Released](https://github.com/di2e/Argo/releases/tag/v0.2.3-CR2)
 
 * initial protocol release
 * Handles one-way SSL
