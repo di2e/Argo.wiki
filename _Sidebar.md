@@ -1,5 +1,7 @@
 [Documentation Home](https://github.com/di2e/Argo/wiki)
 
+[Up and running in 5 minutes](https://github.com/di2e/Argo/wiki/Up-and-running-in-5-minutes)
+
 What is Argo?
  * [What is Runtime Service Discovery](https://github.com/di2e/Argo/wiki#what-is-runtime-service-discovery)
  * ["Design-time vs Runtime Discovery" - Stop thinking this way!!](https://github.com/di2e/Argo/wiki/Design-time-vs-Runtime-Discovery---Stop-thinking-this-way)
