@@ -1,5 +1,8 @@
 # Frequently Asked Questions
 
+
+
+
 ### _Really, what is the primary use-case - when can I use Argo?_
 
 * If you ever need a priori information about where a network resources is (like a service or a web site), then you can use Argo.
@@ -21,3 +24,7 @@ For example, let's say you have a central, enterprise service that needs to know
 ### _But I can do all this with a central registration server_
 
 Yes you can.  And that works great.  Right up until the central registration server goes away (perhaps through cyber attack).  This is how much of the "Internet of things" works now and is certainly how many of the "magical" mobile apps work to share data.  All of this is great, right up until the central services and/or the networks themselves are compromised.  
+
+### _Can I use Argo with other Service Discovery/Location protocols?_
+
+Yes you can.
