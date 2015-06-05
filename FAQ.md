@@ -28,3 +28,7 @@ Yes you can.  And that works great.  Right up until the central registration ser
 ### _Can I use Argo with other Service Discovery/Location protocols?_
 
 Yes you can.
+
+### _There are other service discovery protocols.  Why make another one?_
+
+Good question.  This is fully explored in the wiki page: ["Why not some other SLP?"](./Why-Argo-and-not-some-other-SLP%3F).  However, in a nutshell, the wireline protocol needed to be far more compact than existing protocols (consistently under 600 bytes for a probe), we need to handle really odd network description challenges (like strange NAT-based networks) and we need to have to expansive control over security, which is utterly lacking in other protocols.
