@@ -21,7 +21,7 @@ Argo does and actual, look up.  The protocol actually "looks across" your networ
 
 For example, let's say you have a central, enterprise service that needs to know the network location for a large number of network clients/agents.  These network client provide the  enterprise service with critical data (e.g. log scanning (Splunk), service cataloging (UDDI), API management (Apigee, WSO2 and Layer 7), or perhaps mission-critical control systems (SCADA, etc).  In order for this to work, you either have to tell the central service _all_ the IP addresses (or DNS names - really the same thing) of the network devices _manually_ or you have to tell the network clients/agents the IP address of the central enterprise service.  All of this has to be done manually and if any of the IP addresses (or DNS names) change, then all of the configuration had to be done _again_, manually.  With Argo all of this configuration can be done automatically, securely and instantly.
 
-### _But I can do all this with a central registration server_
+### _But I can do all this with a central registration server?_
 
 Yes you can.  And that works great.  Right up until the central registration server goes away (perhaps through cyber attack).  This is how much of the "Internet of things" works now and is certainly how many of the "magical" mobile apps work to share data.  All of this is great, right up until the central services and/or the networks themselves are compromised.  
 
