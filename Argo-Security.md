@@ -90,7 +90,7 @@ Classify or otherwise protect the Service Contract, Service Instance and Logical
 
 The Argo protocol works by querying or probing a network using one or more of the Argo protocol keys.  These include the Service Contract ID and the Service Instance ID.
 
-The Service Contract ID specifies a _type_ of service.  A probe that specifies a Service Contract ID should respond with all of the services instances on the reachable network of that type.  By keeping these Service Contract ID confidential, it would be extremely difficult to 
+The Service Contract ID specifies a _type_ of service.  A probe that specifies a Service Contract ID should respond with all of the services instances on the reachable network of that type.  By keeping these Service Contract ID confidential, it would be extremely difficult to use Argo to discovery any critical services on the network.  The Argo Responders can be setup to deny "naked probes" that to a "select all" probe - this mean you have to have a service contract ID or service ID to discover the IP address/port/whatever to get to the service.
 
 ### Private Networks
 
@@ -101,8 +101,15 @@ Argo comes with a VPN Multicast Gateway as part of its open source release.  Thi
 The ideal way to do this is with a GRE tunnel (direct router configuration) and encrypted Argo probes and responses, but that capability is not always available.
 
 
-## Cybersecurity Benefits of Argo
+## Cyber-security Benefits of Argo
 
+There are two major cyber security benefits that you can get from using Argo.  They are:
+
+* Rapid and reliable administrative configuration of distributed components
+* Moving Target Defense
+
+In the first scenario, you may need to install new or upgraded software/devices into a network that was attacked in the cyber and/or physical domain.  Or you may be responding to a natural disaster where you need to get an infrastructure capability (energy/transportation/communication) up as fast as possible.
+In the second scenario, you want to keep the bad guys off balance and create uncertainly for the attackers.  Further, in cyberspace, if you don't know the IP address of a service to attack (e.g. in a DDoS attack) then it's really hard to execute the attack or have such an attack succeed.  Also, if the bad guys have installed a "backdoor" Remote Access Trojan (RAT), if you change up the IP Address of the machine they installed it on, then they can't get to it - which makes it useless.
 
 
 ## Byzantine Failure protection
