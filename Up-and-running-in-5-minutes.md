@@ -10,13 +10,13 @@ There are two parts of Argo to install, depending on what you are doing.  The fi
 
 ##Argo Responder
 
-> * [Click here for RPM Package Installation](#rpm)  
-> * [Click here for `.zip` or `.tar.gz` Package Installation](#zip)
+> * [Click here for RPM Package Installation](#rpm-package-installation)  
+> * [Click here for `.zip` or `.tar.gz` Package Installation](#zip-or-targz-package-installation)
 
 ---
 
 
-###<a name=“rpm”></a>RPM Package Installation
+###RPM Package Installation
 
 Installing the Responder is actaully pretty easy.  In a nutshell, the steps are:
 
@@ -33,12 +33,12 @@ Assuming you have downloaded the RPM package from the Argo Github release page, 
 ```
 yum localinstall argo-responder-0.4.0-BETA_1.noarch.rpm
 ```
-This will install the Argo Responder into `/opt/argo/responder` on linux-based systems.  Ok, installation complete.  Now do a little configuration to get going.  [Click here](#basic_config) to jump to the configuration section.
+This will install the Argo Responder into `/opt/argo/responder` on linux-based systems.  Ok, installation complete.  Now do a little configuration to get going.  [Click here](#basic-responder-configuration) to jump to the configuration section.
 
 ---
 
 
-###<a name=“zip”></a>`.zip` or `.tar.gz` Package Installation
+###`.zip` or `.tar.gz` Package Installation
 On some operating system, like Windows and MAC OS, rpm and yum are not avaialble.  Pity.
 
 In a nutshell, the steps are:
