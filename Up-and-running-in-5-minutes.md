@@ -11,7 +11,7 @@ There are two parts of Argo to install, depending on what you are doing.  The fi
 ##Argo Responder
 
 > * [Click here for RPM Package Installation](#rpm-package-installation)  
-> * [Click here for `.zip` or `.tar.gz` Package Installation](#zip-or-targz-package-installation)
+> * [Click here for `.zip` or `.tar.gz` Package Installation](#zip)
 
 ---
 
@@ -37,7 +37,7 @@ This will install the Argo Responder into `/opt/argo/responder` on linux-based s
 
 ---
 
-
+<a id=“zip”></a>
 ###`.zip` or `.tar.gz` Package Installation
 On some operating system, like Windows and MAC OS, rpm and yum are not avaialble.  Pity.
 
