@@ -4,6 +4,7 @@ In order to use the Argo protocol, there are some changes that you need to make 
 
 These changes are not hard and usually won't freak out your network admin people.
 
+___NOTE:  If anyone can tell me the BSD `pfctl` commands, I would appreciate it___
 
 ### Argo Responder Host Firewall Changes
 
