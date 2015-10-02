@@ -8,6 +8,7 @@ This page provides the steps to get an Argo Responder up and running in 5 minute
 
 There are two parts of Argo to install, depending on what you are doing.  The first step is to [install the Argo Responder](#argo-responder).  The second step, if required, is to [install the Argo command-line client](#argo-client).  This page walks you through both.
 
+<a name=“argo-responder”></a>
 ##Argo Responder
 
 > * [Click here for RPM Package Installation](#rpm-package-installation)  
@@ -15,7 +16,7 @@ There are two parts of Argo to install, depending on what you are doing.  The fi
 
 ---
 
-
+<a name=“rpm-package-installation”></a>
 ###RPM Package Installation
 
 Installing the Responder is actually pretty easy.  In a nutshell, the steps are:
@@ -184,7 +185,7 @@ Access points are where the rubber meets the road, as it where.  This is where y
 ---
 
 
-<a name="replacement_variables"></a>
+<a name="notes-on-replacement-variables-in-argo-xml-files"></a>
 ##### Notes on replacement variables in Argo XML files
 > The XML processing in Argo XML files allows for replacement variables.  For example, if you have an item named `<installDir>/opt/argo</installDir>` defined in the file, if you use the replacement variable syntax in the file, the value defined in the item will be inserted.  For example, `<configuration>${installDir}/myconfig/config.xml</configuration>` would resolve to `<configuration>/opt/argo/myconfig/config.xml</configuration>`.  It’s a well understood and convenient way to parameterize a configuration file.
 
@@ -222,6 +223,7 @@ That's it.  You should be up and running and now your services are discoverable.
 
 ---
 
+<a name=“argo-client”></a>
 ##Argo Client
 
 > * [Click here for RPM Package Installation](#argo-client-rpm-package-installation)  
