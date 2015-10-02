@@ -90,6 +90,8 @@ The Configuration File handler keeps its configuration file in `/opt/argo/respon
 
 ####Editing the Service List file
 
+> BTW, you can edit this file while the responder is actually running.  The Configuration File Plugin will scan for changes to this file every 10 seconds or so.  If it sees that the file changed it will automatically reload it.  If there is an error in the configuration file, then it will just keep the last good one and tell you there was an error.
+
 The Configuration File Probe Handler Plugins reads this XML file to load up the services that it will use to respond to a probe.  The Service List file should capture the list of service metadata that you want to advertise to Argo clients who are probing for a file.  As a matter of convention the host that the Responder in running on should also host any services in this file (but that is not strictly true - but let’s not digress).
 
 First, let’s take a quick look at the structure of the file before we start hacking away at it.
@@ -114,9 +116,12 @@ Basically, there are a couple things in the file structurally.  There is a list 
 There are two attributes of the `<service>` item that **NEED** to be filled out.  These are `id` and `contractID`.  This is what really drives the Argo protocol.
 
 `service contractId` - this is a globally unique identifier of the **_type_** of service.  It denotes the [service contract](https://en.wikipedia.org/wiki/Service-oriented_architecture#Programmatic_service_contract).  Argo doesn’t care what format you use for the unique ID (e.g. UUID, URI, etc), just make sure it doesn’t collide with others types of services.
-`service id` - this is the globally unique identifier of the **_instance_** of the service.  Each and every service id will be different and you’ll need to generate one when you edit the service list file.  I usually uses and recommend UUIDs and use [this tool](https://www.uuidgenerator.net/). 
+
+`service id` - this is the globally unique identifier of the **_instance_** of the service.  Each and every service id will be different and you’ll need to generate one when you edit the service list file.  I usually use and recommend UUIDs and use [this tool](https://www.uuidgenerator.net/). 
 
 Here are some [service record examples](https://github.com/di2e/Argo/wiki/Service-Record-Examples).
+
+The following is the basic structure of the service list configuration file.
 
 ```xml
   <serviceName>Some short human readable name</serviceName>
@@ -171,6 +176,13 @@ Access points are where the rubber meets the road, as it where.  This is where y
 
 `data` - this is a free-for-all metadata holder.  You can put anything here.  If it’s really complex, then you might want to BASE64 encode it (especially if the response format of the probe is JSON).  But you can do anything here.  In fact,  you might just skip the `ipAddress`, `port` and `url` values and just jam everything in the `data` item.  It’s up to the service contract to figure that out.  The consuming client should know what’s in there and consume accordingly.
 
+> You might be wondering, “do I have to modify this configuration file on every host that has a service?”.  Good question.  The answer is no.  There are other ways to “register” services and several legitimate topologies as to where you install an Argo Responder.
+> The Argo Plugin architecture makes is possible to do all sorts of things.  For example, if you have a local UDDI that you keep all of your applications service endpoints in, then you can use the UDDI plugin.  The UDDI Plugin will take the Argo probe and translate it into a UDDI query and then return the result. 
+> This technique is also useful when you use an API Management tool.  For example, if you use Layer 7 as your API Gateway, you can use the Argo Layer 7 plugin to translate Argo probes into queries that talk to the Layer 7 API gateway.  This means that you don’t need to “double” your work when using other “registry” type technologies.  However, you may have to build your own Argo Responder plugin to do that.  But that is actually pretty easy to do.
+> 
+
+---
+
 
 <a name="replacement_variables"></a>
 ##### Notes on replacement variables in Argo XML files
@@ -192,11 +204,11 @@ Access points are where the rubber meets the road, as it where.  This is where y
 
 ###Start the Responder Daemon
 
-Once these changes are made you can start the Responder by using the OS appropriate startup command in the `$ARGO_HOME/bin` directory.  If you are on linux you can run it in the backgroud with the following recommended command `./responder.sh &> ../logs/responder.log &`
+Once these changes are made you can start the Responder by using the OS appropriate startup command in the `$ARGO_HOME/bin` directory.  If you are on linux you can run it in the background with the following recommended command `./responder.sh &> ../logs/responder.log &`
 
 Also, the RPM installer will but a link into `/usr/local/bin`.  If that is on your path, then just type `responder`.
 
-If everything goes well, the you will see the folling line on the screen or in the log file:
+If everything goes well, the you will see the following line on the screen or in the log file:
 
 	Argo 0.4.0-BETA :: Responder started  [d9790f64-68fb-41d6-89e2-4a94ae1b634a]
 
@@ -242,7 +254,7 @@ In a nutshell, the steps are:
 * Download the Argo Client zip file (or tar.gz) from the argo.ws web site
 * Unzip in a directory of your choosing (e.g. /opt/argo or C:\argo)
 * `set` or `export` the ARGO_HOME environment variable
-* [Modify a couple of the configuration files](#modify-client-configuration-files) (more on that in a minute - and you *have* to do this) *[yes, you could just have an evironment var encoded and just change the configuration in just one place - why did Windows and Linux HAVE to be different? Plus I really didn’t want a separate Linux and Windows build]*.
+* [Modify a couple of the configuration files](#modify-client-configuration-files) (more on that in a minute - and you *have* to do this) *[yes, you could just have an environment var encoded and just change the configuration in just one place - why did Windows and Linux HAVE to be different? Plus I really didn’t want a separate Linux and Windows build]*.
 * Start the Argo Client with the appropriate `argo` shell script for your OS.
 
 However, to just get up and running, you can leave the editing of the `configFileProbeHandlerServiceList.xml` till later and just leave the notional services configured.
@@ -276,9 +288,9 @@ You shouldn’t need to modify any of the OOTB configuration if you are using th
 
 The configuration of the Argo Client can be complex if you decide that you need to use one or more other transport plugins provided by its [plugin architecture](https://github.com/di2e/Argo/wiki/Argo-plugin-architecture).  However, for this tutorial, we’ll keep things simple.
 
-Further, the Argo client runs an in-process HTTP server that it uses as a listener for responses from the Argo repsonders.  You have to set these parameters correctly for messages to be recieved by the client.
+Further, the Argo client runs an in-process HTTP server that it uses as a listener for responses from the Argo responders.  You have to set these parameters correctly for messages to be received by the client.
 
-The main client configuration file in `/opt/argo/client/config/clientConf.xml`.  Again, if your just getting things up and running on a local network, you don’t need to modify this file.  However, if you are ruinning this in the real world, there are two configuration items you will need to change.
+The main client configuration file in `/opt/argo/client/config/clientConf.xml`.  Again, if your just getting things up and running on a local network, you don’t need to modify this file.  However, if you are running this in the real world, there are two configuration items you will need to change.
 
 `listenerURL` - this is the address the client will use to launch its internal HTTP server.  An example is:
 
@@ -304,7 +316,7 @@ Once these changes are made you can start the Argo Client by using the OS approp
 
 Also, the RPM installer will but a link into `/usr/local/bin`.  If that is on your path, then just type `argo`.
 
-If everything goes well, the you will see the folling:
+If everything goes well, the you will see the following:
 
 	Starting Argo Client ...
 	Argo >
@@ -314,7 +326,7 @@ You can type `help` to see a list of command.  The Argo Client commands are hier
 To discovery services, you need to the following:
 
  * Create a probe - use `probe new` to do this.  You can name it and keep a list of several of them, but just one `UNNAMED` one will do for right now.
- * Send the probe - use `probe send` for this.  This command actaully sends ALL the probe setup in the client, but since we only have one, this command will do for now.
+ * Send the probe - use `probe send` for this.  This command actually sends ALL the probe setup in the client, but since we only have one, this command will do for now.
 
 At this point you should see the following output:
 
@@ -330,7 +342,7 @@ Successfully cached 2 services
 Argo >
 ```
 
-This means that the client has recieved two respondes and stored them in it’s local cache.  To view the cache type the following `cache list`.
+This means that the client has received two responses and stored them in it’s local cache.  To view the cache type the following `cache list`.
 
 ```
 1: A very short name for the Service Instance 2 [This is another awesome service. The scope of its awesomeness is eclipsed only by the other awesome service] : d21ddd0d-d0cb-43db-9605-088660ad57a1
