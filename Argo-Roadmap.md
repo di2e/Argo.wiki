@@ -1,9 +1,5 @@
-#Argo Roadmap
+# Future Functionality not included in a release just yet
 
-## v1.0.x - In planning
-
-* Create yum and apt-get/gem installers
-* Include encryption for probe and response wireline payloads
 * Handle 2-way SSL for probe responses to client
 * Allow for gzip compression for wireline payloads
 * Include a number of extra Responder plug-ins
@@ -11,9 +7,22 @@
  * Include SSDP Responder plug-in
  * Include a sample/basic plug-in that checks and reports the health of the services associated with the service records.
 * Include more sophisticate network service browser for DevOps and NetOps support
+
+
+# v0.5.x - in planning
+
+* Support more Probe Handler plug-ins.  These plug-ins can be found in the [argoPlugins github project](https://github.com/argoPlugins)
+* Support XML encryption of the Probe payload.
 * Re-architect to allow "protocol handlers" which will be per version.  This will allow multiple versions of the protocol to be wandering the network and still handled by Responders who have that protocol version "plug-in" installed in their responder/client.
 
-## v0.3.x - Due around June 1, 2015.
+# v0.4.1 - Released on Feb 1, 2016
+
+* Handle 1-way SSL for probe responses to client.
+* Can be installed via 'yum' or 'rpm' commands.
+* All Probe handers and Transports (e.g. Multicast, MQTT, SNS, etc.) will be pluggable via the Argo plug-in architecture.
+* All product documentation will move to the Argo Open Source website [argo.ws](http://argo.ws)
+
+## v0.3.0 - Due around June 1, 2015.
 
 * Handle non-flat and NATed networks.
 * Allow for probes to declare multiple `respondTo` addresses
