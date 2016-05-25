@@ -1,6 +1,5 @@
 [[ https://cloud.githubusercontent.com/assets/1844785/7640110/43920ef0-fa4f-11e4-9e3c-ef1a90f19a40.png | height = 300px ]]
 
-#### **NOTE:** The v0.3.0 release is due out soon (around June 1, 2015).  This includes a number of wireline protocol changes that will be incompatible with the current v0.2.3 release.  You can use it now, but to upgrade your clients and Responders will all have to upgrade together.  For more information, please see the [Roadmap](https://github.com/di2e/Argo/wiki/Argo-Roadmap).
 
 ## **What is Runtime Service Discovery?**
 
